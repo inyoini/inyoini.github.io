@@ -217,6 +217,77 @@ h1,h2,h3,h4{text-wrap:balance}
 .foot img{width:150px;height:auto;filter:brightness(0) invert(.96)}
 .foot p{margin:0;color:var(--on-forest-muted);font-size:15px}
 .foot a{color:var(--on-forest)}
+
+/* ---------- Draft additions: Banate notice, Banate branch, trust band, pump guide ---------- */
+.notice{display:flex;align-items:center;justify-content:center;gap:10px;min-height:42px;padding:8px var(--gr) 8px var(--gl);background:var(--sun);color:var(--ink);font-size:15px;line-height:1.25;text-decoration:none;text-align:center}
+.notice b{font-family:var(--display);font-weight:800;font-size:16px;letter-spacing:.08em;text-transform:uppercase}
+.notice .dot{flex:0 0 8px;height:8px;border-radius:50%;background:var(--forest);box-shadow:0 0 0 4px rgba(43,69,30,.18)}
+.notice:hover span:last-child{text-decoration:underline}
+
+/* deep-green panels share the house texture: soft light from the upper right and a fine dot grid */
+.texture{position:relative;isolation:isolate;background:var(--forest-deep);color:var(--on-forest)}
+.texture::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 70% 60% at 85% 10%,rgba(98,150,70,.34),transparent 70%),radial-gradient(ellipse 80% 50% at 10% 100%,rgba(10,26,6,.5),transparent 70%)}
+.texture::after{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(255,255,255,.07) 1.4px,transparent 1.8px);background-size:20px 20px}
+
+.branch{display:grid;border-radius:18px;overflow:hidden;border:1px solid #2E4724}
+.branch-photo{display:block;width:100%;height:100%;aspect-ratio:3/2;object-fit:cover;object-position:62% 50%}
+.branch-body{padding:24px 20px 24px;display:grid;gap:12px;align-content:center;overflow:hidden}
+.branch-body .ghost{position:absolute;right:-70px;bottom:-60px;width:260px;opacity:.06;filter:brightness(0) invert(1);z-index:-1;pointer-events:none}
+.pill{justify-self:start;padding:4px 12px;border-radius:999px;background:var(--sun);color:var(--ink);font-family:var(--display);font-weight:800;font-size:14px;letter-spacing:.14em;text-transform:uppercase}
+.branch-body h2{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(38px,9vw,58px);line-height:.92;text-transform:uppercase;color:#fff}
+.branch-body p{margin:0;font-size:17px;line-height:1.45;color:var(--on-forest-muted);max-width:44ch;text-wrap:pretty}
+.branch-body .hours{display:flex;align-items:center;gap:8px;color:#fff;font-weight:600}
+.branch-body .hours svg{color:var(--sun);flex-shrink:0}
+.branch-body .cta-row{margin-top:6px}
+.btn-sun{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+.btn-ghost{background:transparent;border-color:rgba(255,255,255,.55);color:#fff}
+.btn-sun:hover{filter:brightness(1.05)}
+.btn-ghost:hover{border-color:#fff}
+@media (min-width:860px){.branch{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.branch-photo{aspect-ratio:auto;min-height:380px}.branch-body{padding:36px 34px}}
+
+.trust{margin-top:52px}
+.trust .wrap{position:relative;padding-block:40px 44px;overflow:hidden}
+.trust .ghost{position:absolute;right:-120px;top:-40px;width:380px;opacity:.05;filter:brightness(0) invert(1);z-index:-1;pointer-events:none}
+.trust .eyebrow{color:var(--sun)}
+.trust h2{margin:8px 0 22px;font-family:var(--display);font-weight:800;font-size:clamp(36px,8vw,54px);line-height:.92;text-transform:uppercase;color:#fff}
+.pillars{display:grid;gap:10px}
+@media (min-width:640px){.pillars{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:900px){.pillars{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}}
+.pillar{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:14px;row-gap:2px;align-items:center;padding:14px 16px;border-radius:16px;background:rgba(8,22,4,.42);border:1px solid rgba(255,255,255,.10)}
+.disc{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:var(--sun);color:var(--forest-deep);box-shadow:0 0 0 6px rgba(243,211,74,.14)}
+.pillar .disc{grid-row:span 2}
+.pillar h3{margin:0;font-family:var(--display);font-weight:800;font-size:21px;line-height:1.05;letter-spacing:.03em;text-transform:uppercase;color:#fff}
+.pillar p{grid-column:2;margin:0;font-size:15px;line-height:1.4;color:var(--on-forest-muted)}
+@media (min-width:900px){.pillar .disc{grid-row:auto}.pillar{grid-template-columns:none;align-content:start;row-gap:8px;padding:22px 20px 24px}.pillar .disc{margin-bottom:6px}.pillar h3{font-size:24px}.pillar p{grid-column:auto;font-size:16px}}
+
+.guide{display:grid;gap:16px}
+@media (min-width:900px){.guide{grid-template-columns:minmax(0,10fr) minmax(0,11fr);align-items:start;gap:24px}.guide-side .power-opts{grid-template-columns:1fr}}
+.guide-side{display:grid;gap:0;min-width:0}
+.guide-fig{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#EEF5FA}
+.guide-fig svg{display:block;width:100%;height:auto}
+.guide-fig figcaption{padding:8px 14px 10px;background:var(--paper);border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.step{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:14px 14px 15px;background:var(--paper);border:1px solid var(--line);border-radius:14px}
+.num{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--forest-deep);color:var(--sun);font-family:var(--display);font-weight:800;font-size:20px}
+.step small{display:block;font-family:var(--display);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--forest)}
+.step h3{margin:2px 0 4px;font-family:var(--display);font-weight:800;font-size:22px;line-height:1.05;text-transform:uppercase;color:var(--forest-deep)}
+.step p{margin:0;font-size:15px;line-height:1.45;color:var(--ink);text-wrap:pretty}
+.facts{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.facts span{padding:3px 9px;border-radius:999px;background:var(--mint);color:var(--forest-deep);font-family:var(--display);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.step .go{margin-top:4px;min-height:34px;font-size:16px}
+
+.power{margin-top:16px;padding:16px;border-radius:16px;background:var(--mint)}
+.power h3{margin:0 0 10px;font-family:var(--display);font-weight:800;font-size:22px;text-transform:uppercase;color:var(--forest-deep)}
+.power-opts{display:grid;gap:10px}
+@media (min-width:640px){.power-opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.opt{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:center;padding:10px 12px 10px 10px;border-radius:12px;background:var(--paper);border:1px solid #C3DDB4;color:var(--ink);text-decoration:none}
+.opt:hover{border-color:#9DB48A}
+.opt img{width:84px;height:68px;object-fit:contain}
+.opt b{display:block;font-family:var(--display);font-weight:800;font-size:19px;line-height:1.05;text-transform:uppercase;color:var(--forest-deep)}
+.opt span{display:block;margin-top:3px;font-size:14.5px;line-height:1.35;color:var(--muted)}
+.guide-more{margin-top:12px}
+
+.new-pill{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:var(--sun);color:var(--ink);font-family:var(--display);font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;vertical-align:2px}
 </style>
 </head>
 <body>
@@ -231,6 +302,7 @@ h1,h2,h3,h4{text-wrap:balance}
 </header>
 
 <main id="top">
+  <a class="notice" href="#banate"><span class="dot" aria-hidden="true"></span><span><b>Now open:</b> our new Banate branch</span><span aria-hidden="true">→</span></a>
   <section class="stage" aria-labelledby="hero-title">
     <div class="wrap">
       <div class="copy">
@@ -293,8 +365,24 @@ h1,h2,h3,h4{text-wrap:balance}
           <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span>Single-lever controls that are quick to learn</span></li>
           <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span>Delivery available, or pick it up at our branches</span></li>
         </ul>
-        <blockquote>Kami ang nagdala sang Fujimoto sa Visayas.</blockquote>
         <a class="btn btn-solid" href="https://m.me/inyoini1" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg> Inquire now</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec wrap" id="banate" aria-labelledby="banate-title">
+    <div class="branch">
+      <img class="branch-photo" src="img/banate-store.webp" alt="The new Inyo Ini Enterprise store in Banate on its grand opening, with a red Zekoki arch at the entrance" width="1400" height="933" loading="lazy">
+      <div class="branch-body texture">
+        <img class="ghost" src="img/logo-mark.png" alt="">
+        <span class="pill">Now open</span>
+        <h2 id="banate-title">Inyo Ini<br>Banate</h2>
+        <p>Our newest branch is open. Pumps, engines, farm machines, power tools and more, with the same after-sales service as our other stores.</p>
+        <p class="hours"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">  <path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" /> <path d="M12 7v5l3 3" /> </svg>Open every day, 8AM–5PM</p>
+        <div class="cta-row">
+          <a class="btn btn-sun" href="https://m.me/inyoini1" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">  <path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" /> <path d="M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0" /> </svg> Ask for directions</a>
+          <a class="btn btn-ghost" href="#visit">All our stores</a>
+        </div>
       </div>
     </div>
   </section>
@@ -308,6 +396,22 @@ h1,h2,h3,h4{text-wrap:balance}
 <article class="arrival"><div class="ph flush"><img src="img/new-yamma-cutout.webp" alt="Red Yamma mini tractor with a black canopy" loading="lazy"></div><div class="body"><span class="tag">New arrival</span><h3>Yamma Mini Tractor</h3><p>Ride-on mini tractor powered by a Yamma engine, with canopy, padded seat and steering wheel.</p><a class="go" href="https://m.me/inyoini1" rel="noopener">Inquire now <span aria-hidden="true">→</span></a></div></article>
 <article class="arrival"><div class="ph"><img src="img/new-shinro-pump.webp" alt="Blue SHINRO solar pump in a steel frame" loading="lazy"></div><div class="body"><span class="tag">New arrival</span><h3>SHINRO Solar Pump</h3><p>Runs on solar panels, so pumping costs no fuel. Built into a sturdy steel frame.</p><a class="go" href="https://m.me/inyoini1" rel="noopener">Inquire now <span aria-hidden="true">→</span></a></div></article>
 <article class="arrival"><div class="ph"><img src="img/new-fujimoto-tractor.webp" alt="Green Fujimoto mini tractor" loading="lazy"></div><div class="body"><span class="tag soon">Coming soon</span><h3>Fujimoto Mini Tractor</h3><p>24 hp diesel with 4x4 drive. Light on the soil and sure-footed in mud or on slopes.</p><a class="go" href="https://m.me/inyoini1" rel="noopener">Inquire now <span aria-hidden="true">→</span></a></div></article>
+    </div>
+  </section>
+
+  <section class="trust" aria-labelledby="trust-title">
+    <div class="texture">
+      <div class="wrap">
+        <img class="ghost" src="img/logo-mark.png" alt="">
+        <div class="eyebrow">Why buy from us</div>
+        <h2 id="trust-title">Real stores.<br>Real help.</h2>
+        <div class="pillars">
+          <div class="pillar"><span class="disc"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">  <path d="M11.5 21h-5.5a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v6" /> <path d="M16 3v4" /> <path d="M8 3v4" /> <path d="M4 11h16" /> <path d="M15 19l2 2l4 -4" /> </svg></span><h3>Since 2001</h3><p>25 years of trusted service in Panay.</p></div>
+          <div class="pillar"><span class="disc"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">  <path d="M12 15a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" /> <path d="M13 17.5v4.5l2 -1.5l2 1.5v-4.5" /> <path d="M10 19h-5a2 2 0 0 1 -2 -2v-10c0 -1.1 .9 -2 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -1 1.73" /> <path d="M6 9l12 0" /> <path d="M6 12l3 0" /> <path d="M6 15l2 0" /> </svg></span><h3>Authorized dealer</h3><p>Of every brand we carry: Dayuan, Marflo, Wizz, Fujima, Hoyoma and more.</p></div>
+          <div class="pillar"><span class="disc"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">  <path d="M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06" /> <path d="M15 19l2 2l4 -4" /> </svg></span><h3>100% original stock</h3><p>Genuine units only, never grey market.</p></div>
+          <div class="pillar"><span class="disc"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">  <path d="M7 10h3v-3l-3.5 -3.5a6 6 0 0 1 8 8l6 6a2 2 0 0 1 -3 3l-6 -6a6 6 0 0 1 -8 -8l3.5 3.5" /> </svg></span><h3>After-sales support</h3><p>Service and spare parts at our branches, close to you.</p></div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -325,6 +429,104 @@ h1,h2,h3,h4{text-wrap:balance}
 <a class="card" href="https://m.me/inyoini1" rel="noopener"><div class="pic"><img src="img/ag-power-tiller.webp" alt="Red power tiller" loading="lazy"></div><div class="txt"><h4>Power Tiller</h4><p>Deep soil preparation for larger areas</p><span class="ask">Ask for price</span></div></a>
 <a class="card" href="https://m.me/inyoini1" rel="noopener"><div class="pic"><img src="img/bs-welder.webp" alt="Fujima and Rilon welding machine" loading="lazy"></div><div class="txt"><h4>Fujima Welding Machine</h4><p>MMA 300 · Digital and auto</p><span class="ask">Ask for price</span></div></a>
 <a class="card" href="https://m.me/inyoini1" rel="noopener"><div class="pic"><img src="img/pt-grinder.webp" alt="Zekoki angle grinder" loading="lazy"></div><div class="txt"><h4>Zekoki Angle Grinder</h4><p>9561PS · 840 W</p><span class="ask">Ask for price</span></div></a>
+    </div>
+  </section>
+
+  <section class="sec wrap" id="pump-guide" aria-labelledby="guide-title">
+    <div class="sec-head">
+      <div class="eyebrow">Pump guide</div>
+      <h2 class="h2" id="guide-title">Pick the right pump</h2>
+      <p class="lead">Start with where your water comes from.</p>
+    </div>
+    <div class="guide">
+      <figure class="guide-fig">
+        <svg viewBox="0 0 360 470" role="img" aria-labelledby="fig-t fig-d">
+  <title id="fig-t">Three ways to get water</title>
+  <desc id="fig-d">Cross-section of the ground. 1: a surface pump on the bank of a river or canal, lifting water up to 8 metres. 2: a shallow well pump on a well 3 to 8 metres deep. 3: a deep well submersible pump inside a drilled well 20 metres deep or more.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7FBFE"/><stop offset="1" stop-color="#DCEBF5"/></linearGradient>
+    <linearGradient id="wat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6FB3E0"/><stop offset="1" stop-color="#3E86C2"/></linearGradient>
+    <pattern id="grit" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".9" fill="rgba(60,40,10,.16)"/><circle cx="6.5" cy="7.5" r=".7" fill="rgba(60,40,10,.12)"/></pattern>
+    <pattern id="aq" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.4" fill="rgba(62,134,194,.55)"/><circle cx="8" cy="8" r="1.1" fill="rgba(62,134,194,.45)"/></pattern>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#20301a" flood-opacity=".28"/></filter>
+  </defs>
+  <rect width="360" height="122" fill="url(#sky)"/>
+  <path d="M120 6V112M240 6V112" stroke="#C9D9E4" stroke-dasharray="3 4"/>
+
+  <!-- soil layers -->
+  <path d="M0 122H360V470H0Z" fill="#D8BF92"/>
+  <path d="M0 196C60 190 110 202 180 196S300 190 360 198V470H0Z" fill="#C9A776"/>
+  <path d="M0 312C70 306 130 318 200 310S310 304 360 312V470H0Z" fill="#B08C5C"/>
+  <path d="M0 122H360V470H0Z" fill="url(#grit)"/>
+  <!-- water-bearing layers -->
+  <path d="M0 214C80 208 150 220 230 213S320 208 360 214V262C300 268 230 256 160 264S50 268 0 262Z" fill="url(#aq)"/>
+  <path d="M0 360C80 354 160 366 240 358S320 354 360 360V440C300 446 230 434 160 442S50 446 0 440Z" fill="url(#aq)"/>
+  <text class="lbl-i" x="10" y="243">Shallow water</text>
+  <text class="lbl-i" x="10" y="404">Deep water</text>
+  <!-- grass -->
+  <path d="M0 116H360V124H0Z" fill="#6FA046"/>
+  <path d="M0 116H360" stroke="#5A8A37" stroke-width="1.5"/>
+
+  <!-- 1: river / canal with a surface pump on the bank -->
+  <path d="M58 116L68 152H114L122 116Z" fill="#8E6E43"/>
+  <path d="M60.5 125L68 152H114L119.5 125Z" fill="url(#wat)"/>
+  <path d="M61 125H119" stroke="#CDE8F8" stroke-width="2"/>
+  <path d="M74 133h12M94 139h14M80 145h10" stroke="#A9D4F0" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M56 116H58" stroke="#5A8A37" stroke-width="3"/>
+  <path d="M36 100C44 124 72 110 96 146" fill="none" stroke="#263222" stroke-width="4.5" stroke-linecap="round"/>
+  <image href="img/pu-centrifugal.webp" x="2" y="66" width="62" height="50" preserveAspectRatio="xMidYMax meet" filter="url(#sh)"/>
+  <g class="tagp"><rect x="62" y="162" width="58" height="34" rx="9" fill="#1E3214"/><text x="91" y="176">UP TO</text><text x="91" y="190">8 M LIFT</text></g>
+
+  <!-- 2: shallow well with a pump at the well head -->
+  <rect x="164" y="118" width="32" height="150" fill="#E8E2D4"/>
+  <rect x="168" y="118" width="24" height="150" fill="#5D5144"/>
+  <rect x="168" y="218" width="24" height="50" fill="url(#wat)"/>
+  <path d="M168 218H192" stroke="#BFE0F5" stroke-width="2"/>
+  <path d="M180 112V250" stroke="#263222" stroke-width="4" stroke-linecap="round"/>
+  <image href="img/pu-water.webp" x="140" y="70" width="80" height="48" preserveAspectRatio="xMidYMax meet" filter="url(#sh)"/>
+  <g class="tagp"><rect x="200" y="226" width="40" height="22" rx="8" fill="#1E3214"/><text x="220" y="241">3–8 M</text></g>
+
+  <!-- 3: deep well with a submersible at the bottom -->
+  <rect x="285" y="106" width="26" height="12" rx="2" fill="#4B5A44"/>
+  <path d="M311 111H330" stroke="#263222" stroke-width="4" stroke-linecap="round"/>
+  <rect x="286" y="118" width="24" height="330" fill="#E8E2D4"/>
+  <rect x="289" y="118" width="18" height="330" fill="#5D5144"/>
+  <rect x="289" y="356" width="18" height="92" fill="url(#wat)"/>
+  <path d="M289 356H307" stroke="#BFE0F5" stroke-width="2"/>
+  <path d="M298 118V376" stroke="#263222" stroke-width="3.5"/>
+  <image href="img/pu-deep-one.webp" x="290" y="374" width="16" height="70" preserveAspectRatio="xMidYMid meet"/>
+  <g class="tagp"><rect x="232" y="404" width="50" height="22" rx="8" fill="#1E3214"/><text x="257" y="419">20 M+</text></g>
+
+  <!-- headings -->
+  <g class="hd">
+    <circle cx="60" cy="20" r="12" fill="#1E3214"/><text class="n" x="60" y="25">1</text><text x="60" y="50">RIVER / CANAL</text>
+    <circle cx="180" cy="20" r="12" fill="#1E3214"/><text class="n" x="180" y="25">2</text><text x="180" y="50">SHALLOW WELL</text>
+    <circle cx="300" cy="20" r="12" fill="#1E3214"/><text class="n" x="300" y="25">3</text><text x="300" y="50">DEEP WELL</text>
+  </g>
+  <style>
+    .hd text{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:700;font-size:13px;letter-spacing:.06em;text-anchor:middle;fill:#1E3214}
+    .hd .n{font-weight:800;font-size:15px;letter-spacing:0;fill:#F3D34A}
+    .tagp text{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:800;font-size:12.5px;letter-spacing:.04em;text-anchor:middle;fill:#F3D34A}
+    .lbl-i{font-family:'Barlow',sans-serif;font-style:italic;font-weight:600;font-size:11.5px;fill:#24476A}
+  </style>
+</svg>
+        <figcaption>Not to scale. Depths are typical for each setup.</figcaption>
+      </figure>
+      <div class="guide-side">
+      <ol class="steps">
+        <li class="step"><span class="num" aria-hidden="true">1</span><div><small>River or canal</small><h3>Centrifugal surface pump</h3><p>Sits on the bank and pulls water up a suction hose, then sends it straight to your palayan.</p><div class="facts"><span>Up to 8 m lift</span><span>High volume</span></div></div></li>
+        <li class="step"><span class="num" aria-hidden="true">2</span><div><small>Shallow well, 3–8 m</small><h3>Shallow well / jetmatic pump</h3><p>A compact pump at the well head. Easy to install and move, good for smaller farms or extra irrigation.</p><div class="facts"><span>3–8 m deep</span><span>Portable</span></div></div></li>
+        <li class="step"><span class="num" aria-hidden="true">3</span><div><small>Deep well, 20 m and deeper</small><h3>Deep well submersible</h3><p>Lowered deep inside a drilled well, so you still have water in the dry season when surface water runs low.</p><div class="facts"><span>20 m and deeper</span><span>Dry-season ready</span></div></div></li>
+      </ol>
+    <div class="power">
+      <h3>No electricity at the site?</h3>
+      <div class="power-opts">
+        <a class="opt" href="#pumps" data-open="pumps"><img src="img/bs-engine-pump.webp" alt="" loading="lazy"><div><b>Diesel &amp; gasoline water pumps</b><span>Engine-driven, so they run anywhere you can bring fuel.</span></div></a>
+        <a class="opt" href="#pumps" data-open="pumps"><img src="img/new-shinro-pump.webp" alt="" loading="lazy"><div><b>SHINRO Solar Pump</b><span>Runs on solar panels, so pumping costs no fuel.</span></div></a>
+      </div>
+    </div>
+    <div class="more guide-more"><div><b>Not sure which one?</b><p>Message us where your water comes from and how deep it is. We'll recommend the right pump and size.</p></div><a class="go" href="https://m.me/inyoini1" rel="noopener">Ask us <span aria-hidden="true">→</span></a></div>
+      </div>
     </div>
   </section>
 
@@ -405,7 +607,7 @@ h1,h2,h3,h4{text-wrap:balance}
           <ul>
             <li><b>Estancia</b><span>Main · Brgy. Poblacion Zone II</span></li>
             <li><b>Sara</b><span>Iloilo</span></li>
-            <li><b>Banate</b><span>Iloilo</span></li>
+            <li><b>Banate <span class="new-pill">New</span></b><span>Iloilo</span></li>
             <li><b>Matt 6-33 Agricultural Machinery Trading</b><span>Jaro, Iloilo · 0930 521 8549</span></li>
           </ul>
         </div>
@@ -487,6 +689,18 @@ h1,h2,h3,h4{text-wrap:balance}
   window.addEventListener('hashchange', function () {
     var id = location.hash.slice(1);
     if (ids.indexOf(id) !== -1) { q.value = ''; show(id); }
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('a[data-open]'), function (a) {
+    a.addEventListener('click', function (e) {
+      var id = a.getAttribute('data-open');
+      if (ids.indexOf(id) === -1) return;
+      e.preventDefault();
+      q.value = '';
+      show(id);
+      if (location.hash.slice(1) !== id) location.hash = id;
+      document.getElementById('catalog').scrollIntoView({ block: 'start' });
+    });
   });
 
   var start = location.hash.slice(1);
