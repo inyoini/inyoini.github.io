@@ -331,6 +331,36 @@ h1,h2,h3,h4{text-wrap:balance}
 .follow{display:flex;flex-wrap:wrap;gap:10px}
 .follow .btn{flex:1 1 180px}
 .box li a{color:inherit;text-decoration:underline;text-decoration-color:#A9B79C;text-underline-offset:3px}
+
+/* ---------- Draft 3: ALAMIN video ---------- */
+.vid{display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);border-radius:18px;overflow:hidden}
+.vid-thumb{position:relative;display:block;aspect-ratio:9/16;background:#0d1a09;color:var(--ink)}
+.vid-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vid-thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(8,18,5,.55))}
+.vid-play{position:absolute;z-index:1;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;display:grid;place-items:center;background:var(--sun);box-shadow:0 0 0 7px rgba(243,211,74,.28),0 8px 18px rgba(0,0,0,.35);transition:transform .15s}
+.vid-play svg{margin-left:4px}
+.vid-thumb:hover .vid-play{transform:scale(1.07)}
+.vid-len{position:absolute;z-index:1;right:8px;bottom:8px;padding:2px 8px;border-radius:6px;background:rgba(0,0,0,.7);color:#fff;font-family:var(--display);font-weight:700;font-size:14px;letter-spacing:.04em}
+.vid-body{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:8px;padding:14px 14px 14px 16px}
+.vid-body .pill{justify-self:auto}
+.vid-kicker{font-family:var(--display);font-weight:700;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:#B4E09A}
+.vid-body h3{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(28px,7.4vw,46px);line-height:.95;text-transform:uppercase}
+.vid-body p{margin:0;font-size:14px;line-height:1.4;color:#D9E6CF;text-wrap:pretty}
+.vid-body .btn{min-height:46px;padding:0 18px;font-size:18px;margin-top:4px}
+.vid-body .go{display:none;color:#fff;font-size:15px;min-height:36px}
+@media (min-width:760px){
+  .vid{grid-template-columns:260px minmax(0,1fr)}
+  .vid-body{justify-content:center;gap:12px;padding:32px 36px}
+  .vid-body p{font-size:17px;max-width:46ch}
+  .vid-body .go{display:inline-flex}
+  .vid-play{width:72px;height:72px;margin:-36px 0 0 -36px}
+}
+.vid-dlg{padding:0;border:0;background:transparent;max-width:none;max-height:none;width:100%;height:100%;margin:0;overflow:hidden}
+.vid-dlg::backdrop{background:rgba(4,8,3,.95)}
+.vid-dlg[open]{display:grid;place-items:center}
+.vid-dlg video{display:block;height:min(88vh,88dvh,calc((100vw - 32px) * 16 / 9));width:auto;max-width:calc(100vw - 32px);aspect-ratio:9/16;border-radius:14px;background:#000}
+.vid-close{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));width:48px;height:48px;border-radius:50%;border:0;display:grid;place-items:center;background:rgba(255,255,255,.14);color:#fff;cursor:pointer}
+.vid-close:hover{background:rgba(255,255,255,.24)}
 </style>
 </head>
 <body>
@@ -441,6 +471,32 @@ h1,h2,h3,h4{text-wrap:balance}
 <article class="arrival"><div class="ph"><img src="img/new-fujimoto-tractor.webp" alt="Green Fujimoto mini tractor" loading="lazy"></div><div class="body"><span class="tag soon">Coming soon</span><h3>Fujimoto Mini Tractor</h3><p>24 hp diesel with 4x4 drive. Light on the soil and sure-footed in mud or on slopes.</p><a class="go" href="https://m.me/inyoini1" rel="noopener">Inquire now <span aria-hidden="true">→</span></a></div></article>
     </div>
   </section>
+
+  <section class="sec wrap" id="video" aria-labelledby="video-title">
+    <div class="sec-head">
+      <div class="eyebrow">ALAMIN series</div>
+      <h2 class="h2" id="video-title">New video</h2>
+    </div>
+    <article class="vid texture">
+      <a class="vid-thumb" href="video/alamin-gasoline-o-diesel.mp4" data-video aria-label="Play video: Gasoline o Diesel?">
+        <img src="img/alamin-gasoline-o-diesel.webp" alt="" width="720" height="1280" loading="lazy">
+        <span class="vid-play"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></span>
+        <span class="vid-len">1:50</span>
+      </a>
+      <div class="vid-body">
+        <span class="pill">Episode 1</span>
+        <h3>Gasoline o Diesel?</h3>
+        <p>Mura nga, pero tipid ba? Alamin kung alin ang bagay sa trabaho mo.</p>
+        <a class="btn btn-sun" href="video/alamin-gasoline-o-diesel.mp4" data-video><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg> Panoorin</a>
+        <a class="go" href="https://m.me/inyoini1" rel="noopener">Free engine matching <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+  </section>
+
+  <dialog class="vid-dlg" id="vid-dlg" aria-label="Video: Gasoline o Diesel?">
+    <button class="vid-close" type="button" aria-label="Close video"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <video controls playsinline preload="none" poster="img/alamin-gasoline-o-diesel.webp"></video>
+  </dialog>
 
   <section class="trust" aria-labelledby="trust-title">
     <div class="texture">
@@ -778,6 +834,24 @@ h1,h2,h3,h4{text-wrap:balance}
   var start = location.hash.slice(1);
   show(ids.indexOf(start) !== -1 ? start : ids[0]);
   if (ids.indexOf(start) !== -1) document.getElementById('catalog').scrollIntoView({ block: 'start' });
+})();
+
+(function () {
+  var dlg = document.getElementById('vid-dlg');
+  if (!dlg || typeof dlg.showModal !== 'function') return;
+  var v = dlg.querySelector('video');
+  function close() { v.pause(); if (dlg.open) dlg.close(); }
+  Array.prototype.forEach.call(document.querySelectorAll('a[data-video]'), function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (!v.getAttribute('src')) v.src = a.getAttribute('href');
+      dlg.showModal();
+      var p = v.play(); if (p && p.catch) p.catch(function () {});
+    });
+  });
+  dlg.querySelector('.vid-close').addEventListener('click', close);
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) close(); });
+  dlg.addEventListener('close', function () { v.pause(); });
 })();
 </script>
 </body>
