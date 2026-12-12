@@ -331,6 +331,16 @@ h1,h2,h3,h4{text-wrap:balance}
 .follow{display:flex;flex-wrap:wrap;gap:10px}
 .follow .btn{flex:1 1 180px}
 .box li a{color:inherit;text-decoration:underline;text-decoration-color:#A9B79C;text-underline-offset:3px}
+/* ---------- Draft 4: branch phone numbers ---------- */
+.box .branches{gap:0}
+.box .branches li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 12px;padding:10px 0;border-top:1px solid var(--line)}
+.box .branches li:first-child{border-top:0;padding-top:2px}
+.box .branches li>span{grid-column:1/-1;font-size:15px;line-height:1.35}
+.box .branches a.tel{display:inline-flex;align-items:center;gap:6px;min-height:40px;color:var(--forest);font-weight:700;font-size:17px;white-space:nowrap;text-decoration:none}
+.box .branches a.tel svg{flex-shrink:0}
+.box .branches a.tel:hover{text-decoration:underline}
+.branch-body .hours a{color:inherit;text-decoration:none;font-size:19px;letter-spacing:.01em}
+.branch-body .hours a:hover{text-decoration:underline}
 
 /* ---------- Draft 3: ALAMIN video ---------- */
 .vid{display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);border-radius:18px;overflow:hidden}
@@ -452,6 +462,7 @@ h1,h2,h3,h4{text-wrap:balance}
         <h2 id="banate-title">Inyo Ini<br>Banate</h2>
         <p>Our newest branch is open. Pumps, engines, farm machines, power tools and more, with the same after-sales service as our other stores.</p>
         <p class="hours"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">  <path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" /> <path d="M12 7v5l3 3" /> </svg>Open every day, 8AM–5PM</p>
+        <p class="hours"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><a href="tel:+639477793211">0947 779 3211</a></p>
         <div class="cta-row">
           <a class="btn btn-sun" href="https://m.me/inyoini1" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">  <path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" /> <path d="M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0" /> </svg> Ask for directions</a>
           <a class="btn btn-ghost" href="#visit">All our stores</a>
@@ -731,11 +742,11 @@ h1,h2,h3,h4{text-wrap:balance}
       <div class="stores">
         <div class="box">
           <h3>Our stores</h3>
-          <ul>
-            <li><b>Estancia</b><span>Main · Lot 6 2IE Building, Poblacion Zone 2, Sitio Calumpang</span></li>
-            <li><b>Sara</b><span>Iloilo</span></li>
-            <li><b>Banate <span class="new-pill">New</span></b><span>Iloilo</span></li>
-            <li><b><a href="https://www.facebook.com/matt633trading" rel="noopener">Matt 6-33 Agricultural Machinery Trading</a></b><span>Jaro, Iloilo · 0930 521 8549</span></li>
+          <ul class="branches">
+            <li><b>Estancia</b><a class="tel" href="tel:+639608345138"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>0960 834 5138</a><span>Main · Lot 6 2IE Building, Poblacion Zone 2, Sitio Calumpang</span></li>
+            <li><b>Sara</b><a class="tel" href="tel:+639309426973"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>0930 942 6973</a><span>Iloilo</span></li>
+            <li><b>Banate <span class="new-pill">New</span></b><a class="tel" href="tel:+639477793211"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>0947 779 3211</a><span>Iloilo</span></li>
+            <li><b><a href="https://www.facebook.com/matt633trading" rel="noopener">Matt 6-33 Agricultural Machinery Trading</a></b><a class="tel" href="tel:+639305218549"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>0930 521 8549</a><span>Jaro, Iloilo</span></li>
           </ul>
         </div>
         <div class="box contact">
